@@ -1,0 +1,19 @@
+package model;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class PlayerTest {
+    
+    @BeforeEach
+    void runBefore() {
+
+    }
+
+    @Test
+    void testSample() {
+        assertTrue(true);
+    }
+}
