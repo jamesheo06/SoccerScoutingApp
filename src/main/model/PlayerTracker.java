@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+// Represents a player tracker that keeps a list of players
 public class PlayerTracker {
     private List<Player> players;
 

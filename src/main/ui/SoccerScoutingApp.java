@@ -5,6 +5,7 @@ import java.util.Scanner;
 import model.Player;
 import model.PlayerTracker;
 
+// Soccer scouting application
 public class SoccerScoutingApp {
     private PlayerTracker tracker;
     private Scanner input;

@@ -1,5 +1,6 @@
 package model;
 
+// Represents a player with name, position, matches, goals, assists, and rating
 public class Player {
     private String name;
     private String position;
