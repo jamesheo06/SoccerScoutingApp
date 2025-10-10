@@ -39,5 +39,9 @@ public class PlayerTrackerTest {
         testPlayerTracker.addPlayer(testPlayer2);
         assertEquals(testPlayer1, testPlayerTracker.getPlayer("Son"));
         assertEquals(testPlayer2, testPlayerTracker.getPlayer("Messi"));
+        assertEquals(null, testPlayerTracker.getPlayer("Mess"));
+        assertEquals(null, testPlayerTracker.getPlayer("messi"));
+        assertEquals(null, testPlayerTracker.getPlayer("Messii"));
+        assertEquals(null, testPlayerTracker.getPlayer("Ohtani"));
     }
 }
