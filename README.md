@@ -18,6 +18,8 @@ I’m passionate about soccer and want to build a system that tracks players in 
 - As a user, I want to be able to view a list of all players currently in my system
 - As a user, I want to be able to update a player's stats
 - As a user, I want to be able to view all stats for a specific player
+- As a user, when I select the quit option from the application menu, I want to be reminded to save my list of players to file and have the option to do so or not
+- As a user, when I start the application, I want to be given the option to load my list of players from file
 
 **ADDITIONAL**
 - As a user, I want to be able to sort players by their positions, goals, assists, and other stats
