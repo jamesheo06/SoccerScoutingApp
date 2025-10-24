@@ -43,11 +43,20 @@ public class PlayerTracker implements Writable {
     // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("players", playersToJson());
+        return json;
     }
 
     // EFFECTS: returns players in this playertracker as a JSON array
     private JSONArray playersToJson() {
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (Player p : players) {
+            jsonArray.put(p.toJson());
+        }
+
+        return jsonArray;
     }
 }
