@@ -1,0 +1,21 @@
+{
+    "players": [
+        {
+            "name": "Ronaldo",
+            "position": "FWD",
+            "matches": 10,
+            "goals": 8,
+            "assists": 7,
+            "rating": 8.5
+        },
+        {
+            "name": "Messi",
+            "position": "FWD",
+            "matches": 30,
+            "goals": 28,
+            "assists": 16,
+            "rating": 9.2
+        }
+    ],
+    "name": "My player tracker"
+}
