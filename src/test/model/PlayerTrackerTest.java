@@ -12,7 +12,7 @@ public class PlayerTrackerTest {
     
     @BeforeEach
     void runBefore() {
-        testPlayerTracker = new PlayerTracker();
+        testPlayerTracker = new PlayerTracker("James");
         testPlayer1 = new Player("Son", "FWD", 8, 6, 3, 8.2);
         testPlayer2 = new Player("Messi", "FWD", 20, 20, 18, 8.7);
     }

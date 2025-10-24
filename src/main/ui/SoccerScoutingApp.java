@@ -21,7 +21,7 @@ public class SoccerScoutingApp {
         boolean keepGoing = true;
         String command = null;
 
-        tracker = new PlayerTracker();
+        tracker = new PlayerTracker("James");
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
 
