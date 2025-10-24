@@ -76,7 +76,14 @@ public class Player implements Writable {
     // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("position", position);
+        json.put("matches", matches);
+        json.put("goals", goals);
+        json.put("assists", assists);
+        json.put("rating", rating);
+        return json;
     }
 
     public String getName() {
