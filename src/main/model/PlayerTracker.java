@@ -59,4 +59,8 @@ public class PlayerTracker implements Writable {
 
         return jsonArray;
     }
+
+    public String getName() {
+        return name;
+    }
 }
