@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a player with name, position, matches, goals, assists, and rating
-public class Player {
+public class Player implements Writable {
     private String name;
     private String position;
     private int matches;
@@ -67,6 +70,13 @@ public class Player {
                + ", goals: " + goals
                + ", assists: " + assists
                + ", rating: " + rating + "]"; 
+    }
+
+    // Referenced from the JsonSerializationDemo
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+    @Override
+    public JSONObject toJson() {
+        return null;
     }
 
     public String getName() {
