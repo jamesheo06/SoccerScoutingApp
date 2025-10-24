@@ -3,12 +3,18 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a player tracker that keeps a list of players
-public class PlayerTracker {
+public class PlayerTracker implements Writable {
+    private String name;
     private List<Player> players;
 
-    // EFFECTS: constructs a new empty list of players
-    public PlayerTracker() {
+    // EFFECTS: constructs playertracker with a name and empty list of players
+    public PlayerTracker(String name) {
+        this.name = name;
         players = new ArrayList<>();
     }
 
@@ -30,6 +36,18 @@ public class PlayerTracker {
                 return p;
             }
         }
+        return null;
+    }
+
+    // Referenced from the JsonSerializationDemo
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: returns players in this playertracker as a JSON array
+    private JSONArray playersToJson() {
         return null;
     }
 }
