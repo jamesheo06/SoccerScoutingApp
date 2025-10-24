@@ -38,7 +38,7 @@ public class JsonWriterTest extends JsonTest {
             writer.write(pt);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterEmptyWorkroom.json");
+            JsonReader reader = new JsonReader("./data/testWriterEmptyPlayerTracker.json");
             pt = reader.read();
             assertEquals("My player tracker", pt.getName());
             List<Player> players = pt.getPlayers();
@@ -51,20 +51,20 @@ public class JsonWriterTest extends JsonTest {
     @Test
     void testWriterGeneralPlayerTracker() {
         try {
-            PlayerTracker pt = new PlayerTracker("My work room");
+            PlayerTracker pt = new PlayerTracker("My player tracker");
             pt.addPlayer(new Player("Ronaldo", "FWD", 10, 8, 7, 8.5));
             pt.addPlayer(new Player("Messi", "FWD", 30, 28, 16, 9.2));
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralWorkroom.json");
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralPlayerTracker.json");
             writer.open();
             writer.write(pt);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterGeneralWorkroom.json");
+            JsonReader reader = new JsonReader("./data/testWriterGeneralPlayerTracker.json");
             pt = reader.read();
             assertEquals("My player tracker", pt.getName());
             List<Player> players = pt.getPlayers();
             assertEquals(2, players.size());
-            checkPlayer("Son", "FWD", 10, 8, 7, 8.5, players.get(0));
+            checkPlayer("Ronaldo", "FWD", 10, 8, 7, 8.5, players.get(0));
             checkPlayer("Messi", "FWD", 30, 28, 16, 9.2, players.get(1));
         } catch (IOException e) {
             fail("Exception should not have been thrown");
