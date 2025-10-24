@@ -1,17 +1,31 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.Player;
 import model.PlayerTracker;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Soccer scouting application
+@ExcludeFromJacocoGeneratedReport
 public class SoccerScoutingApp {
+    private static final String JSON_STORE = "./data/playertracker.json";
     private PlayerTracker tracker;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
-    // EFFECTS: runs the soccer scouting application
-    public SoccerScoutingApp() {
+
+    // EFFECTS: constructs playertracker and runs the soccer scouting application
+    public SoccerScoutingApp() throws FileNotFoundException {
+        tracker = new PlayerTracker("James's player tracker");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -20,8 +34,6 @@ public class SoccerScoutingApp {
     private void runApp() {
         boolean keepGoing = true;
         String command = null;
-
-        tracker = new PlayerTracker("James");
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
 
@@ -33,7 +45,7 @@ public class SoccerScoutingApp {
             command = command.toLowerCase();
             input.nextLine();
 
-            if (command.equals("5")) {
+            if (command.equals("7")) {
                 keepGoing = false;
             } else {
                 processCommand(command);
@@ -50,7 +62,9 @@ public class SoccerScoutingApp {
         System.out.println("\t2 -> View all players");
         System.out.println("\t3 -> View player stats");
         System.out.println("\t4 -> Update player stats");
-        System.out.println("\t5 -> Quit");
+        System.out.println("\t5 -> Save player tracker to file");
+        System.out.println("\t6 -> Load player tracker from file");
+        System.out.println("\t7 -> Quit");
     }
 
     // MODIFIES: this
@@ -64,6 +78,10 @@ public class SoccerScoutingApp {
             doViewPlayerStats();
         } else if (command.equals("4")) {
             doUpdatePlayerStats();
+        } else if (command.equals("5")) {
+            savePlayerTracker();
+        } else if (command.equals("6")) {
+            loadPlayerTracker();
         } else {
             System.out.println("Invalid input.");
         }
@@ -147,6 +165,29 @@ public class SoccerScoutingApp {
                 updatedPlayer.updateRating(rating);
                 System.out.println(updatedPlayer.getName() + " successfully updated!");
             }
+        }
+    }
+
+    // EFFECTS: saves the playertracker to file
+    private void savePlayerTracker() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(tracker);
+            jsonWriter.close();
+            System.out.println("Saved " + tracker.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads playertracker from file
+    private void loadPlayerTracker() {
+        try {
+            tracker = jsonReader.read();
+            System.out.println("Loaded " + tracker.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 }

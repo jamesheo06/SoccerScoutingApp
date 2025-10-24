@@ -1,0 +1,21 @@
+{
+    "players": [
+        {
+            "assists": 6,
+            "name": "son",
+            "rating": 3,
+            "position": "fwd",
+            "matches": 4,
+            "goals": 5
+        },
+        {
+            "assists": 19,
+            "name": "Messi",
+            "rating": 9.4,
+            "position": "FWD",
+            "matches": 30,
+            "goals": 20
+        }
+    ],
+    "name": "James's player tracker"
+}
