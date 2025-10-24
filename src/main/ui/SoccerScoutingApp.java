@@ -118,6 +118,7 @@ public class SoccerScoutingApp {
         }
     }
 
+    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: updates stats of the given player
     private void doUpdatePlayerStats() {
