@@ -5,27 +5,31 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.event.*;
 
+import model.Player;
+import model.PlayerTracker;
+
 // Referenced from ListDemo.java from Oracle Java Tutorials
 // https://docs.oracle.com/javase/tutorial/displayCode.html?code=https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ListDemoProject/src/components/ListDemo.java
 
 // Soccer Scouting GUI
 public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
-    private JList list;
-    private DefaultListModel listModel;
- 
-    private static final String addString = "Add Player";
-    private static final String removeString = "Remove Player";
-    private JButton fireButton;
-    private JTextField employeeName;
+    private JList<Player> list;
+    private DefaultListModel<Player> listModel;
+    private JButton removeButton;
 
+    private PlayerTracker tracker;
+
+    // EFFECTS: consturcts the GUI panel and initializes an empty PlayerTracker
     public SoccerScoutingGUI() {
         super(new BorderLayout());
         setPreferredSize(new Dimension(800, 500));
+
+        tracker = new PlayerTracker("Player Tracker");
  
-        listModel = new DefaultListModel();
+        listModel = new DefaultListModel<>();
  
         //Create the list and put it in a scroll pane.
-        list = new JList(listModel);
+        list = new JList<>(listModel);
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.addListSelectionListener(this);
         list.setVisibleRowCount(5);
@@ -35,30 +39,23 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             list.setSelectedIndex(0);
         }
  
-        JButton hireButton = new JButton(addString);
+        JButton hireButton = new JButton("Add Player");
         HireListener hireListener = new HireListener(hireButton);
-        hireButton.setActionCommand(addString);
+        hireButton.setActionCommand("Add Player");
         hireButton.addActionListener(hireListener);
-        hireButton.setEnabled(false);
+        hireButton.setEnabled(true);
  
-        fireButton = new JButton(removeString);
-        fireButton.setActionCommand(removeString);
-        fireButton.addActionListener(new FireListener());
- 
-        employeeName = new JTextField(10);
-        employeeName.addActionListener(hireListener);
-        employeeName.getDocument().addDocumentListener(hireListener);
-        // String name = listModel.getElementAt(list.getSelectedIndex()).toString();
+        removeButton = new JButton("Remove Player");
+        removeButton.setActionCommand("Remove Player");
+        removeButton.addActionListener(new FireListener());
  
         //Create a panel that uses BoxLayout.
         JPanel buttonPane = new JPanel();
-        buttonPane.setLayout(new BoxLayout(buttonPane,
-                                           BoxLayout.LINE_AXIS));
-        buttonPane.add(fireButton);
+        buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.LINE_AXIS));
+        buttonPane.add(removeButton);
         buttonPane.add(Box.createHorizontalStrut(5));
         buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
         buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(employeeName);
         buttonPane.add(hireButton);
         buttonPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
  
@@ -77,7 +74,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             int size = listModel.getSize();
  
             if (size == 0) { //Nobody's left, disable firing.
-                fireButton.setEnabled(false);
+                removeButton.setEnabled(false);
  
             } else { //Select an index.
                 if (index == listModel.getSize()) {
@@ -102,15 +99,6 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         //Required by ActionListener.
         public void actionPerformed(ActionEvent e) {
-            String name = employeeName.getText();
- 
-            //User didn't type in a unique name...
-            if (name.equals("") || alreadyInList(name)) {
-                Toolkit.getDefaultToolkit().beep();
-                employeeName.requestFocusInWindow();
-                employeeName.selectAll();
-                return;
-            }
  
             int index = list.getSelectedIndex(); //get selected index
             if (index == -1) { //no selection, so insert at beginning
@@ -118,12 +106,6 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             } else {           //add after the selected item
                 index++;
             }
- 
-            listModel.addElement(employeeName.getText());
- 
-            //Reset the text field.
-            employeeName.requestFocusInWindow();
-            employeeName.setText("");
  
             //Select the new item and make it visible.
             list.setSelectedIndex(index);
@@ -176,11 +158,11 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
             if (list.getSelectedIndex() == -1) {
             //No selection, disable fire button.
-                fireButton.setEnabled(false);
+                removeButton.setEnabled(false);
  
             } else {
             //Selection, enable the fire button.
-                fireButton.setEnabled(true);
+                removeButton.setEnabled(true);
             }
         }
     }
