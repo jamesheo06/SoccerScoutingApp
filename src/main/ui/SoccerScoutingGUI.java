@@ -26,9 +26,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
 
         tracker = new PlayerTracker("Player Tracker");
  
+        // Create the list and put it in a scroll pane.
         listModel = new DefaultListModel<>();
- 
-        //Create the list and put it in a scroll pane.
         list = new JList<>(listModel);
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.addListSelectionListener(this);
@@ -39,24 +38,25 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             list.setSelectedIndex(0);
         }
  
-        JButton hireButton = new JButton("Add Player");
-        HireListener hireListener = new HireListener(hireButton);
-        hireButton.setActionCommand("Add Player");
-        hireButton.addActionListener(hireListener);
-        hireButton.setEnabled(true);
+        // Add buttons
+        JButton addButton = new JButton("Add Player");
+        HireListener hireListener = new HireListener(addButton);
+        addButton.setActionCommand("Add Player");
+        addButton.addActionListener(hireListener);
+        addButton.setEnabled(false);
  
         removeButton = new JButton("Remove Player");
         removeButton.setActionCommand("Remove Player");
         removeButton.addActionListener(new FireListener());
  
-        //Create a panel that uses BoxLayout.
+        // Create a panel that uses BoxLayout.
         JPanel buttonPane = new JPanel();
         buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.LINE_AXIS));
         buttonPane.add(removeButton);
         buttonPane.add(Box.createHorizontalStrut(5));
         buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
         buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(hireButton);
+        buttonPane.add(addButton);
         buttonPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
  
         add(listScrollPane, BorderLayout.CENTER);
@@ -167,14 +167,10 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         }
     }
  
-    /**
-     * Create the GUI and show it.  For thread safety,
-     * this method should be invoked from the
-     * event-dispatching thread.
-     */
+    // EFFECTS: creates the GUI and shows it
     private static void createAndShowGUI() {
         //Create and set up the window.
-        JFrame frame = new JFrame("ListDemo");
+        JFrame frame = new JFrame("Soccer Scouting Application");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
  
         //Create and set up the content pane.
@@ -188,8 +184,6 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     }
  
     public static void main(String[] args) {
-        //Schedule a job for the event-dispatching thread:
-        //creating and showing this application's GUI.
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 createAndShowGUI();
