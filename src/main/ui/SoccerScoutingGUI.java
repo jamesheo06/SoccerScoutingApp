@@ -40,11 +40,11 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         // Add buttons
         JButton addButton = new JButton("Add Player");
-        HireListener hireListener = new HireListener(addButton);
-        addButton.setActionCommand("Add Player");
-        addButton.addActionListener(hireListener);
-        addButton.setEnabled(false);
- 
+        JButton editButton = new JButton("Update Player Stats");
+        JButton viewButton = new JButton("View Player Stats");
+        JButton saveButton = new JButton("Save");
+        JButton loadButton = new JButton("Load");
+
         removeButton = new JButton("Remove Player");
         removeButton.setActionCommand("Remove Player");
         removeButton.addActionListener(new FireListener());
