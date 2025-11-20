@@ -7,46 +7,48 @@ import javax.swing.event.*;
 
 // Referenced from ListDemo.java from Oracle Java Tutorials
 // https://docs.oracle.com/javase/tutorial/displayCode.html?code=https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ListDemoProject/src/components/ListDemo.java
+
+// Soccer Scouting GUI
 public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     private JList list;
     private DefaultListModel listModel;
  
-    private static final String hireString = "Hire";
-    private static final String fireString = "Fire";
+    private static final String addString = "Add Player";
+    private static final String removeString = "Remove Player";
     private JButton fireButton;
     private JTextField employeeName;
 
     public SoccerScoutingGUI() {
         super(new BorderLayout());
+        setPreferredSize(new Dimension(800, 500));
  
         listModel = new DefaultListModel();
-        listModel.addElement("Jane Doe");
-        listModel.addElement("John Smith");
-        listModel.addElement("Kathy Green");
  
         //Create the list and put it in a scroll pane.
         list = new JList(listModel);
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        list.setSelectedIndex(0);
         list.addListSelectionListener(this);
         list.setVisibleRowCount(5);
         JScrollPane listScrollPane = new JScrollPane(list);
+        
+        if (!listModel.isEmpty()) {
+            list.setSelectedIndex(0);
+        }
  
-        JButton hireButton = new JButton(hireString);
+        JButton hireButton = new JButton(addString);
         HireListener hireListener = new HireListener(hireButton);
-        hireButton.setActionCommand(hireString);
+        hireButton.setActionCommand(addString);
         hireButton.addActionListener(hireListener);
         hireButton.setEnabled(false);
  
-        fireButton = new JButton(fireString);
-        fireButton.setActionCommand(fireString);
+        fireButton = new JButton(removeString);
+        fireButton.setActionCommand(removeString);
         fireButton.addActionListener(new FireListener());
  
         employeeName = new JTextField(10);
         employeeName.addActionListener(hireListener);
         employeeName.getDocument().addDocumentListener(hireListener);
-        String name = listModel.getElementAt(
-                              list.getSelectedIndex()).toString();
+        // String name = listModel.getElementAt(list.getSelectedIndex()).toString();
  
         //Create a panel that uses BoxLayout.
         JPanel buttonPane = new JPanel();
@@ -117,9 +119,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
                 index++;
             }
  
-            listModel.insertElementAt(employeeName.getText(), index);
-            //If we just wanted to add to the end, we'd do this:
-            //listModel.addElement(employeeName.getText());
+            listModel.addElement(employeeName.getText());
  
             //Reset the text field.
             employeeName.requestFocusInWindow();
