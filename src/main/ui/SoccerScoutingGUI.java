@@ -49,14 +49,18 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         removeButton.setActionCommand("Remove Player");
         removeButton.addActionListener(new FireListener());
  
-        // Create a panel that uses BoxLayout.
+        // Create a panel that uses BoxLayout
         JPanel buttonPane = new JPanel();
         buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.LINE_AXIS));
+        buttonPane.add(addButton);
         buttonPane.add(removeButton);
         buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
+        buttonPane.add(editButton);
+        buttonPane.add(viewButton);
         buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(addButton);
+        buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
+        buttonPane.add(saveButton);
+        buttonPane.add(loadButton);
         buttonPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
  
         add(listScrollPane, BorderLayout.CENTER);
