@@ -168,6 +168,7 @@ public class SoccerScoutingApp {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: saves the playertracker to file
     private void savePlayerTracker() {
         try {

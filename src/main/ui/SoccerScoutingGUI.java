@@ -2,6 +2,8 @@ package ui;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.FileNotFoundException;
+
 import javax.swing.*;
 import javax.swing.event.*;
 
@@ -31,6 +33,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         setPreferredSize(new Dimension(800, 500));
 
         tracker = new PlayerTracker("Player Tracker");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
  
         // Create the list and put it in a scroll pane.
         listModel = new DefaultListModel<>();
@@ -127,8 +131,17 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         
     }
     
+    // MODIFIES: this
+    // EFFECTS: saves the playertracker to file
     private void saveAction() {
-        
+        try {
+            jsonWriter.open();
+            jsonWriter.write(tracker);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Saved " + tracker.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Unable to write to file: " + JSON_STORE, "Save error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void loadAction() {
