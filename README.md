@@ -23,3 +23,15 @@ I’m passionate about soccer and want to build a system that tracks players in 
 
 **ADDITIONAL**
 - As a user, I want to be able to sort players by their positions, goals, assists, and other stats
+
+## Instructions for End User
+
+- You can view the panel that displays the players that have already been added to the player tracker in the middle of the GUI
+- You can add a player to the player tracker by pressing "Add Player" button
+- You can remove a player from the player tracker by selecting a player and pressing "Remove Player" button
+- You can update a player's stats by selecting a player and pressing "Update Player Stats" button
+- You can view all the stats of a player by selecting a player and pressing "View Player Stats" button
+- You can locate my visual component in the top left corner of the GUI which displays a soccer ball
+- You can locate my other visual component by pressing "View Player Stats", which displays an image of a soccer player based on the position of the player
+- You can save the state of my player tracker by pressing "Save" button
+- You can reload the state of my player tracker by pressing "Load" button
