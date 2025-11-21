@@ -158,11 +158,27 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         player.addGoals((Integer) goals.getValue());
         player.addAssists((Integer) assists.getValue());
         player.updateRating((Double) rating.getValue());
+        
         playerList.repaint();
     }
 
+    // EFFECTS: opens dialog to view stats of the selected player
     private void viewPlayerAction() {
-        
+        Player player = playerList.getSelectedValue();
+        if (player == null) {
+            JOptionPane.showMessageDialog(this, "Select a player to view!",
+                    "No selection", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Name: ").append(player.getName()).append("\n");
+        sb.append("Position: ").append(player.getPosition()).append("\n");
+        sb.append("Matches: ").append(player.getMatches()).append("\n");
+        sb.append("Goals: ").append(player.getGoals()).append("\n");
+        sb.append("Assists: ").append(player.getAssists()).append("\n");
+        sb.append("Rating: ").append(player.getRating()).append("\n");
+        JOptionPane.showMessageDialog(this, sb.toString(),
+                        "Player Stats - " + player.getName(), JOptionPane.INFORMATION_MESSAGE);
     }
     
     // MODIFIES: this
