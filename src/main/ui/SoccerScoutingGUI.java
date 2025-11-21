@@ -57,10 +57,10 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         JButton loadButton = new JButton("Load");
 
         removeButton = new JButton("Remove Player");
-        removeButton.setActionCommand("Remove Player");
-        removeButton.addActionListener(new FireListener());
+        removeButton.setEnabled(false);
 
         addButton.addActionListener(e -> addPlayerAction());
+        removeButton.addActionListener(e -> removePlayerAction());
         updateButton.addActionListener(e -> updatePlayerAction());
         viewButton.addActionListener(e -> viewPlayerAction());
         saveButton.addActionListener(e -> saveAction());
@@ -124,8 +124,23 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         playerList.setSelectedValue(player, true);
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes selected player from tracker and list
+    private void removePlayerAction() {
+        int index = playerList.getSelectedIndex();
+        if (index == -1) {
+            return;
+        }
+
+        Player player = listModel.get(index);
+        tracker.getPlayers().remove(player);
+        listModel.remove(index);
+
+        playerList.clearSelection();
+        removeButton.setEnabled(false);
+    }
+
     @SuppressWarnings("methodlength")
-    // REQUIRES: a player is selected
     // MODIFIES: this
     // EFFECTS: opens dialog to update stats of the selected player
     private void updatePlayerAction() {
@@ -264,6 +279,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         //Display the window.
         frame.pack();
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
  
