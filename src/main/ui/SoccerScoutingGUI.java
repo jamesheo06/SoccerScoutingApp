@@ -8,6 +8,7 @@ import java.io.IOException;
 import javax.swing.*;
 import javax.swing.event.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Player;
 import model.PlayerTracker;
 import persistence.JsonReader;
@@ -16,6 +17,7 @@ import persistence.JsonWriter;
 // Referenced from ListDemo.java from Oracle Java Tutorials
 // https://docs.oracle.com/javase/tutorial/displayCode.html?code=https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ListDemoProject/src/components/ListDemo.java
 
+@ExcludeFromJacocoGeneratedReport
 // Soccer Scouting GUI
 public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     private static final String JSON_STORE = "./data/playertracker.json";
@@ -106,6 +108,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         add(topPanel, BorderLayout.NORTH);
     }
 
+    @ExcludeFromJacocoGeneratedReport
     // Renders player as "Name (position)"
     private static class PlayerRenderer extends DefaultListCellRenderer {
         @Override
@@ -288,7 +291,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
- 
+
     // EFFECTS: launches the GUI
     public static void main(String[] args) {
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
