@@ -125,7 +125,9 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     // EFFECTS: opens dialog to add a player to tracker and list
     private void addPlayerAction() {
         JTextField name = new JTextField();
-        JTextField position = new JTextField();
+        String[] positions = {"Forward", "Midfielder", "Defender", "Goalkeeper"};
+        JComboBox<String> position = new JComboBox<>(positions);
+        // JTextField position = new JTextField();
         JSpinner matches = new JSpinner(new SpinnerNumberModel(1, 1, 100000, 1));
         JSpinner goals = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
         JSpinner assists = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
@@ -146,13 +148,13 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             return;
         }
 
-        if (name.getText().isEmpty() || position.getText().isEmpty()) {
+        if (name.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Name and Position required.",
                     "Input error", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        Player player = new Player(name.getText(), position.getText(),
+        Player player = new Player(name.getText(), (String) position.getSelectedItem(),
                             (Integer) matches.getValue(), (Integer) goals.getValue(),
                             (Integer) assists.getValue(), (Double) rating.getValue());
         tracker.addPlayer(player);
