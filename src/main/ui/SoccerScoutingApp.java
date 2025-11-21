@@ -23,7 +23,7 @@ public class SoccerScoutingApp {
 
     // EFFECTS: constructs playertracker and runs the soccer scouting application
     public SoccerScoutingApp() throws FileNotFoundException {
-        tracker = new PlayerTracker("James's player tracker");
+        tracker = new PlayerTracker("Player tracker");
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
         runApp();

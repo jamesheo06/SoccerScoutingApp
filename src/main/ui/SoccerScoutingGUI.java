@@ -7,17 +7,23 @@ import javax.swing.event.*;
 
 import model.Player;
 import model.PlayerTracker;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Referenced from ListDemo.java from Oracle Java Tutorials
 // https://docs.oracle.com/javase/tutorial/displayCode.html?code=https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ListDemoProject/src/components/ListDemo.java
 
 // Soccer Scouting GUI
 public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
+    private static final String JSON_STORE = "./data/playertracker.json";
+
     private JList<Player> list;
     private DefaultListModel<Player> listModel;
     private JButton removeButton;
-
+    
     private PlayerTracker tracker;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: consturcts the GUI panel and initializes an empty PlayerTracker
     public SoccerScoutingGUI() {
