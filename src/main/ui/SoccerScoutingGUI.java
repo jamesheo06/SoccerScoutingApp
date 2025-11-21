@@ -17,7 +17,7 @@ import persistence.JsonWriter;
 public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     private static final String JSON_STORE = "./data/playertracker.json";
 
-    private JList<Player> list;
+    private JList<Player> playerList;
     private DefaultListModel<Player> listModel;
     private JButton removeButton;
     
@@ -34,14 +34,14 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         // Create the list and put it in a scroll pane.
         listModel = new DefaultListModel<>();
-        list = new JList<>(listModel);
-        list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        list.addListSelectionListener(this);
-        list.setVisibleRowCount(5);
-        JScrollPane listScrollPane = new JScrollPane(list);
+        playerList = new JList<>(listModel);
+        playerList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        playerList.addListSelectionListener(this);
+        playerList.setVisibleRowCount(5);
+        JScrollPane listScrollPane = new JScrollPane(playerList);
         
         if (!listModel.isEmpty()) {
-            list.setSelectedIndex(0);
+            playerList.setSelectedIndex(0);
         }
  
         // Add buttons
@@ -78,9 +78,45 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         add(listScrollPane, BorderLayout.CENTER);
         add(buttonPane, BorderLayout.PAGE_END);
     }
- 
-    private void addPlayerAction() {
 
+    @SuppressWarnings("methodlength")
+    // MODIFIES: this
+    // EFFECTS: opens dialog to add a player to tracker and list
+    private void addPlayerAction() {
+        JTextField name = new JTextField();
+        JTextField position = new JTextField();
+        JSpinner matches = new JSpinner(new SpinnerNumberModel(1, 1, 100000, 1));
+        JSpinner goals = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
+        JSpinner assists = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
+        JSpinner rating = new JSpinner(new SpinnerNumberModel(5.0, 0.0, 10.0, 1.0));
+
+        Object[] inputs = {
+            "Name: ", name,
+            "Position: ", position,
+            "Matches: ", matches,
+            "Goals: ", goals,
+            "Assists: ", assists,
+            "Rating (0-10): ", rating
+        };
+
+        // Popup 
+        int res = JOptionPane.showConfirmDialog(this, inputs, "Add Player", JOptionPane.OK_CANCEL_OPTION);
+        if (res != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        if (name.getText().isEmpty() || position.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Name and Position required.",
+                        "Input error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Player player = new Player(name.getText(), position.getText(),
+                            (Integer) matches.getValue(), (Integer) goals.getValue(),
+                            (Integer) assists.getValue(), (Double) rating.getValue());
+        tracker.addPlayer(player);
+        listModel.addElement(player);
+        playerList.setSelectedValue(player, true);
     }
 
     private void editPlayerAction() {
@@ -104,7 +140,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             //This method can be called only if
             //there's a valid selection
             //so go ahead and remove whatever's selected.
-            int index = list.getSelectedIndex();
+            int index = playerList.getSelectedIndex();
             listModel.remove(index);
  
             int size = listModel.getSize();
@@ -118,8 +154,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
                     index--;
                 }
  
-                list.setSelectedIndex(index);
-                list.ensureIndexIsVisible(index);
+                playerList.setSelectedIndex(index);
+                playerList.ensureIndexIsVisible(index);
             }
         }
     }
@@ -136,7 +172,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         //Required by ActionListener.
         public void actionPerformed(ActionEvent e) {
  
-            int index = list.getSelectedIndex(); //get selected index
+            int index = playerList.getSelectedIndex(); //get selected index
             if (index == -1) { //no selection, so insert at beginning
                 index = 0;
             } else {           //add after the selected item
@@ -144,8 +180,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             }
  
             //Select the new item and make it visible.
-            list.setSelectedIndex(index);
-            list.ensureIndexIsVisible(index);
+            playerList.setSelectedIndex(index);
+            playerList.ensureIndexIsVisible(index);
         }
  
         //This method tests for string equality. You could certainly
@@ -192,7 +228,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     public void valueChanged(ListSelectionEvent e) {
         if (e.getValueIsAdjusting() == false) {
  
-            if (list.getSelectedIndex() == -1) {
+            if (playerList.getSelectedIndex() == -1) {
             //No selection, disable fire button.
                 removeButton.setEnabled(false);
  
