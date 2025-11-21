@@ -1,9 +1,9 @@
 package ui;
 
 import java.awt.*;
-import java.awt.event.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Map;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -233,8 +233,36 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         sb.append("Goals: ").append(player.getGoals()).append("\n");
         sb.append("Assists: ").append(player.getAssists()).append("\n");
         sb.append("Rating: ").append(player.getRating()).append("\n");
-        JOptionPane.showMessageDialog(this, sb.toString(),
-                        "Player Stats - " + player.getName(), JOptionPane.INFORMATION_MESSAGE);
+
+        ImageIcon icon = getPositionImage(player.getPosition());
+        if (icon != null) {
+            Image scaled = icon.getImage().getScaledInstance(160, 240, Image.SCALE_SMOOTH);
+            icon = new ImageIcon(scaled);
+        }
+        JLabel imageLabel = new JLabel(icon);
+        
+        JOptionPane.showMessageDialog(this,
+                new Object[]{imageLabel, sb.toString()},
+                "Player Stats - " + player.getName(),
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // EFFECTS: returns image based on the position
+    private ImageIcon getPositionImage(String position) {
+        Map<String, String> positionImages = Map.of(
+            "forward", "./data/forward.jpg",
+            "midfielder", "./data/midfielder.jpg",
+            "defender", "./data/defender.jpg",
+            "goalkeeper", "./data/goalkeeper.jpg"
+        );
+        String path = positionImages.getOrDefault(position.toLowerCase(), "./data/default.jpg");
+
+        java.io.File file = new java.io.File(path);
+        if (file.exists()) {
+            return new ImageIcon(path);
+        } else {
+            return null;
+        }
     }
     
     // MODIFIES: this

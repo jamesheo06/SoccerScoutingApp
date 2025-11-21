@@ -1,21 +1,29 @@
 {
     "players": [
         {
-            "assists": 6,
-            "name": "son",
-            "rating": 3,
-            "position": "fwd",
-            "matches": 4,
-            "goals": 5
+            "assists": 2,
+            "name": "Son",
+            "rating": 10,
+            "position": "Forward",
+            "matches": 3,
+            "goals": 3
         },
         {
-            "assists": 19,
-            "name": "Messi",
-            "rating": 9.4,
-            "position": "FWD",
-            "matches": 30,
-            "goals": 20
+            "assists": 3,
+            "name": "Ronaldo",
+            "rating": 6,
+            "position": "Forward",
+            "matches": 1,
+            "goals": 2
+        },
+        {
+            "assists": 0,
+            "name": "vicario",
+            "rating": 5,
+            "position": "Goalkeeper",
+            "matches": 1,
+            "goals": 0
         }
     ],
-    "name": "James's player tracker"
+    "name": "Player Tracker"
 }
