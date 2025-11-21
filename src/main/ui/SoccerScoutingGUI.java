@@ -36,21 +36,27 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         tracker = new PlayerTracker("Player Tracker");
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
- 
-        // Create the list and put it in a scroll pane.
+
+        initList();
+        initButtonsAndButtonPanel();
+    }
+
+    // EFFECTS: initializes list
+    private void initList() {
         listModel = new DefaultListModel<>();
         playerList = new JList<>(listModel);
         playerList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         playerList.addListSelectionListener(this);
         playerList.setVisibleRowCount(8);
         playerList.setCellRenderer(new PlayerRenderer());
-        JScrollPane listScrollPane = new JScrollPane(playerList);
-        
-        if (!listModel.isEmpty()) {
-            playerList.setSelectedIndex(0);
-        }
- 
-        // Add buttons
+        JScrollPane listScrollPanel = new JScrollPane(playerList);
+
+        add(listScrollPanel, BorderLayout.CENTER);
+    }
+
+    @SuppressWarnings("methodlength")
+    // EFFECTS: initializes buttons and button panel
+    private void initButtonsAndButtonPanel() {
         JButton addButton = new JButton("Add Player");
         JButton updateButton = new JButton("Update Player Stats");
         JButton viewButton = new JButton("View Player Stats");
@@ -68,28 +74,28 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         loadButton.addActionListener(e -> loadAction());
  
         // Create a panel that uses BoxLayout
-        JPanel buttonPane = new JPanel();
-        buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.LINE_AXIS));
-        buttonPane.add(addButton);
-        buttonPane.add(removeButton);
-        buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(updateButton);
-        buttonPane.add(viewButton);
-        buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
-        buttonPane.add(saveButton);
-        buttonPane.add(loadButton);
-        buttonPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
+        buttonPanel.add(addButton);
+        buttonPanel.add(removeButton);
+        buttonPanel.add(Box.createHorizontalStrut(5));
+        buttonPanel.add(updateButton);
+        buttonPanel.add(viewButton);
+        buttonPanel.add(Box.createHorizontalStrut(5));
+        buttonPanel.add(new JSeparator(SwingConstants.VERTICAL));
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
         addTopLeftImage();
- 
-        add(listScrollPane, BorderLayout.CENTER);
-        add(buttonPane, BorderLayout.PAGE_END);
+
+        add(buttonPanel, BorderLayout.PAGE_END);
     }
 
     // EFFECTS: adds soccerball.jpg to top left corner
     private void addTopLeftImage() {
         ImageIcon icon = new ImageIcon("./data/soccerball.jpg");
-        Image scaled = icon.getImage().getScaledInstance(140, 90, Image.SCALE_SMOOTH);
+        // Image scaled = icon.getImage().getScaledInstance(140, 90, Image.SCALE_SMOOTH);
+        Image scaled = icon.getImage().getScaledInstance(100, 70, Image.SCALE_SMOOTH);
         icon = new ImageIcon(scaled);
 
         JLabel imgLabel = new JLabel(icon);
