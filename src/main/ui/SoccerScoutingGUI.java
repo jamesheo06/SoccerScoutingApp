@@ -80,9 +80,24 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         buttonPane.add(saveButton);
         buttonPane.add(loadButton);
         buttonPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        addTopLeftImage();
  
         add(listScrollPane, BorderLayout.CENTER);
         add(buttonPane, BorderLayout.PAGE_END);
+    }
+
+    // EFFECTS: adds soccerball.jpg to top left corner
+    private void addTopLeftImage() {
+        ImageIcon icon = new ImageIcon("./data/soccerball.jpg");
+        Image scaled = icon.getImage().getScaledInstance(140, 90, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaled);
+
+        JLabel imgLabel = new JLabel(icon);
+        JPanel topPanel = new JPanel(new BorderLayout());
+
+        topPanel.add(imgLabel, BorderLayout.WEST);
+        topPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        add(topPanel, BorderLayout.NORTH);
     }
 
     // Renders player as "Name (position)"
