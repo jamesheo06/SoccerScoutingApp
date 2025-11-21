@@ -42,7 +42,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         playerList = new JList<>(listModel);
         playerList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         playerList.addListSelectionListener(this);
-        playerList.setVisibleRowCount(5);
+        playerList.setVisibleRowCount(8);
+        playerList.setCellRenderer(new PlayerRenderer());
         JScrollPane listScrollPane = new JScrollPane(playerList);
         
         if (!listModel.isEmpty()) {
@@ -82,6 +83,20 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         add(listScrollPane, BorderLayout.CENTER);
         add(buttonPane, BorderLayout.PAGE_END);
+    }
+
+    // Renders player as "Name (position)"
+    private static class PlayerRenderer extends DefaultListCellRenderer {
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value,
+                                        int index, boolean isSelected, boolean cellHasFocus) {
+            super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+            if (value instanceof Player) {
+                Player player = (Player) value;
+                setText(player.getName() + " (" + player.getPosition() + ")");
+            }
+            return this;
+        }
     }
 
     @SuppressWarnings("methodlength")
