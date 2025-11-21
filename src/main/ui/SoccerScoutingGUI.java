@@ -51,7 +51,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
  
         // Add buttons
         JButton addButton = new JButton("Add Player");
-        JButton editButton = new JButton("Update Player Stats");
+        JButton updateButton = new JButton("Update Player Stats");
         JButton viewButton = new JButton("View Player Stats");
         JButton saveButton = new JButton("Save");
         JButton loadButton = new JButton("Load");
@@ -61,7 +61,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         removeButton.addActionListener(new FireListener());
 
         addButton.addActionListener(e -> addPlayerAction());
-        editButton.addActionListener(e -> editPlayerAction());
+        updateButton.addActionListener(e -> updatePlayerAction());
         viewButton.addActionListener(e -> viewPlayerAction());
         saveButton.addActionListener(e -> saveAction());
         loadButton.addActionListener(e -> loadAction());
@@ -72,7 +72,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         buttonPane.add(addButton);
         buttonPane.add(removeButton);
         buttonPane.add(Box.createHorizontalStrut(5));
-        buttonPane.add(editButton);
+        buttonPane.add(updateButton);
         buttonPane.add(viewButton);
         buttonPane.add(Box.createHorizontalStrut(5));
         buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
@@ -124,7 +124,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         playerList.setSelectedValue(player, true);
     }
 
-    private void editPlayerAction() {
+    private void updatePlayerAction() {
         
     }
 
