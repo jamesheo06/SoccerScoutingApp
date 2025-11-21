@@ -225,44 +225,12 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
                     "Load error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
-    class FireListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            //This method can be called only if
-            //there's a valid selection
-            //so go ahead and remove whatever's selected.
-            int index = playerList.getSelectedIndex();
-            listModel.remove(index);
  
-            int size = listModel.getSize();
- 
-            if (size == 0) { //Nobody's left, disable firing.
-                removeButton.setEnabled(false);
- 
-            } else { //Select an index.
-                if (index == listModel.getSize()) {
-                    //removed item in last position
-                    index--;
-                }
- 
-                playerList.setSelectedIndex(index);
-                playerList.ensureIndexIsVisible(index);
-            }
-        }
-    }
- 
-    //This method is required by ListSelectionListener.
+    // EFFECTS: enables/disables remove button based on if player is selected
+    @Override
     public void valueChanged(ListSelectionEvent e) {
-        if (e.getValueIsAdjusting() == false) {
- 
-            if (playerList.getSelectedIndex() == -1) {
-            //No selection, disable fire button.
-                removeButton.setEnabled(false);
- 
-            } else {
-            //Selection, enable the fire button.
-                removeButton.setEnabled(true);
-            }
+        if (!e.getValueIsAdjusting()) {
+            removeButton.setEnabled(playerList.getSelectedIndex() != -1);
         }
     }
  
