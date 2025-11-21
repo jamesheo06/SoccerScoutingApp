@@ -96,15 +96,15 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         JSpinner rating = new JSpinner(new SpinnerNumberModel(5.0, 0.0, 10.0, 1.0));
 
         Object[] inputs = {
-            "Name: ", name,
-            "Position: ", position,
-            "Matches: ", matches,
-            "Goals: ", goals,
-            "Assists: ", assists,
-            "Rating (0-10): ", rating
+            "Name:", name,
+            "Position:", position,
+            "Matches:", matches,
+            "Goals:", goals,
+            "Assists:", assists,
+            "Rating (0-10):", rating
         };
 
-        // Popup 
+        // Popup
         int res = JOptionPane.showConfirmDialog(this, inputs, "Add Player", JOptionPane.OK_CANCEL_OPTION);
         if (res != JOptionPane.OK_OPTION) {
             return;
@@ -112,7 +112,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
 
         if (name.getText().isEmpty() || position.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Name and Position required.",
-                        "Input error", JOptionPane.WARNING_MESSAGE);
+                    "Input error", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -124,8 +124,41 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         playerList.setSelectedValue(player, true);
     }
 
+    @SuppressWarnings("methodlength")
+    // REQUIRES: a player is selected
+    // MODIFIES: this
+    // EFFECTS: opens dialog to update stats of the selected player
     private void updatePlayerAction() {
-        
+        Player player = playerList.getSelectedValue();
+        if (player == null) {
+            JOptionPane.showMessageDialog(this, "Select a player to edit!",
+                    "No selection", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        JSpinner matches = new JSpinner(new SpinnerNumberModel(1, 1, 100000, 1));
+        JSpinner goals = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
+        JSpinner assists = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
+        JSpinner rating = new JSpinner(new SpinnerNumberModel(5.0, 0.0, 10.0, 1.0));
+
+        Object[] inputs = {
+            "Matches:", matches,
+            "Goals:", goals,
+            "Assists:", assists,
+            "Rating (0-10):", rating
+        };
+
+        // Popup
+        int res = JOptionPane.showConfirmDialog(this, inputs, 
+                        "Edit Player - " + player.getName(), JOptionPane.OK_CANCEL_OPTION);
+        if (res != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        player.addMatches((Integer) matches.getValue());
+        player.addGoals((Integer) goals.getValue());
+        player.addAssists((Integer) assists.getValue());
+        player.updateRating((Double) rating.getValue());
+        playerList.repaint();
     }
 
     private void viewPlayerAction() {
@@ -141,7 +174,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             jsonWriter.close();
             JOptionPane.showMessageDialog(this, "Saved " + tracker.getName() + " to " + JSON_STORE);
         } catch (FileNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Unable to write to file: " + JSON_STORE, "Save error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Unable to write to file: " + JSON_STORE, 
+                    "Save error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -156,7 +190,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             }
             JOptionPane.showMessageDialog(this, "Loaded " + tracker.getName() + " from " + JSON_STORE);
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Unable to read from file: " + JSON_STORE, "Load error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Unable to read from file: " + JSON_STORE,
+                    "Load error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -280,6 +315,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         frame.setVisible(true);
     }
  
+    // EFFECTS: launches the GUI
     public static void main(String[] args) {
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
             public void run() {
