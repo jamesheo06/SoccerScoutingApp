@@ -112,6 +112,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     // Renders player as "Name (position)"
     private static class PlayerRenderer extends DefaultListCellRenderer {
         @Override
+        //EFFECTS: returns a Component that displays the given list item
         public Component getListCellRendererComponent(JList<?> list, Object value,
                                         int index, boolean isSelected, boolean cellHasFocus) {
             super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
