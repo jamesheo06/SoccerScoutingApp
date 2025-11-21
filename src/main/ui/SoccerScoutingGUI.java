@@ -48,6 +48,12 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         removeButton = new JButton("Remove Player");
         removeButton.setActionCommand("Remove Player");
         removeButton.addActionListener(new FireListener());
+
+        addButton.addActionListener(e -> addPlayerAction());
+        editButton.addActionListener(e -> editPlayerAction());
+        viewButton.addActionListener(e -> viewPlayerAction());
+        saveButton.addActionListener(e -> saveAction());
+        loadButton.addActionListener(e -> loadAction());
  
         // Create a panel that uses BoxLayout
         JPanel buttonPane = new JPanel();
@@ -67,6 +73,26 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         add(buttonPane, BorderLayout.PAGE_END);
     }
  
+    private void addPlayerAction() {
+
+    }
+
+    private void editPlayerAction() {
+        
+    }
+
+    private void viewPlayerAction() {
+        
+    }
+    
+    private void saveAction() {
+        
+    }
+
+    private void loadAction() {
+        
+    }
+
     class FireListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             //This method can be called only if
