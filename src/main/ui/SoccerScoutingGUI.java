@@ -3,6 +3,7 @@ package ui;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 
 import javax.swing.*;
 import javax.swing.event.*;
@@ -144,8 +145,19 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: loads playertracker from file
     private void loadAction() {
-        
+        try {
+            tracker = jsonReader.read();
+            listModel.clear();
+            for (Player p : tracker.getPlayers()) {
+                listModel.addElement(p);
+            }
+            JOptionPane.showMessageDialog(this, "Loaded " + tracker.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to read from file: " + JSON_STORE, "Load error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     class FireListener implements ActionListener {
