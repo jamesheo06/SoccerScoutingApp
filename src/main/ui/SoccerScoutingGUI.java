@@ -251,10 +251,10 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     // EFFECTS: returns image based on the position
     private ImageIcon getPositionImage(String position) {
         Map<String, String> positionImages = Map.of(
-            "forward", "./data/forward.jpg",
-            "midfielder", "./data/midfielder.jpg",
-            "defender", "./data/defender.jpg",
-            "goalkeeper", "./data/goalkeeper.jpg"
+                "forward", "./data/forward.jpg",
+                "midfielder", "./data/midfielder.jpg",
+                "defender", "./data/defender.jpg",
+                "goalkeeper", "./data/goalkeeper.jpg"
         );
         String path = positionImages.getOrDefault(position.toLowerCase(), "./data/default.jpg");
 
