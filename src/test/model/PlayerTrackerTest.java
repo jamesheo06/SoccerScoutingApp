@@ -34,6 +34,36 @@ public class PlayerTrackerTest {
     }
 
     @Test
+    void testRemovePlayer() {
+        testPlayerTracker.addPlayer(testPlayer1);
+        testPlayerTracker.addPlayer(testPlayer2);
+        assertEquals(2, testPlayerTracker.getPlayers().size());
+        assertEquals(testPlayer1, testPlayerTracker.getPlayers().get(0));
+        assertEquals(testPlayer2, testPlayerTracker.getPlayers().get(1));
+        testPlayerTracker.removePlayer(testPlayer1);
+        assertEquals(1, testPlayerTracker.getPlayers().size());
+        assertEquals(testPlayer2, testPlayerTracker.getPlayers().get(0));
+        testPlayerTracker.removePlayer(testPlayer2);
+        assertEquals(0, testPlayerTracker.getPlayers().size());
+        testPlayerTracker.removePlayer(testPlayer1);
+        assertEquals(0, testPlayerTracker.getPlayers().size());
+    }
+
+    @Test
+    void testUpdatePlayer() {
+        testPlayerTracker.updatePlayer(testPlayer1, 1, 0, 0, 0);
+        assertEquals(9, testPlayer1.getMatches());
+        assertEquals(6, testPlayer1.getGoals());
+        assertEquals(3, testPlayer1.getAssists());
+        assertEquals(0, testPlayer1.getRating());
+        testPlayerTracker.updatePlayer(testPlayer1, 1, 2, 2, 9.9);
+        assertEquals(10, testPlayer1.getMatches());
+        assertEquals(8, testPlayer1.getGoals());
+        assertEquals(5, testPlayer1.getAssists());
+        assertEquals(9.9, testPlayer1.getRating());
+    }
+
+    @Test
     void testGetPlayer() {
         testPlayerTracker.addPlayer(testPlayer1);
         testPlayerTracker.addPlayer(testPlayer2);

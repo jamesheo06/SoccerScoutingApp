@@ -30,14 +30,14 @@ public class Player implements Writable {
         this.matches += matches;
     }
 
-    // REQUIRES: goals > 0
+    // REQUIRES: goals >= 0
     // MODIFIES: this
     // EFFECTS: increases goals by given goals
     public void addGoals(int goals) {
         this.goals += goals;
     }
 
-    // REQUIRES: assists > 0
+    // REQUIRES: assists >= 0
     // MODIFIES: this
     // EFFECTS: increases assists by given assists
     public void addAssists(int assists) {

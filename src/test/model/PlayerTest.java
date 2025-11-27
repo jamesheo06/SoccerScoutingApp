@@ -34,6 +34,8 @@ public class PlayerTest {
 
     @Test
     void testAddGoals() {
+        testPlayer.addGoals(0);
+        assertEquals(6, testPlayer.getGoals());
         testPlayer.addGoals(1);
         assertEquals(7, testPlayer.getGoals());
         testPlayer.addGoals(5);
@@ -42,6 +44,8 @@ public class PlayerTest {
 
     @Test
     void testAddAssists() {
+        testPlayer.addAssists(0);
+        assertEquals(3, testPlayer.getAssists());
         testPlayer.addAssists(1);
         assertEquals(4, testPlayer.getAssists());
         testPlayer.addAssists(5);

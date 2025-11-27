@@ -24,6 +24,23 @@ public class PlayerTracker implements Writable {
         players.add(player);
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes the given player from the list of players
+    public void removePlayer(Player player) {
+        players.remove(player);
+    }
+
+    // REQUIRES: matches > 0; goals >= 0; assists >= 0; 0 <= rating <= 10
+    // MODIFIES: player
+    // EFFECTS: updates the given player's statistics by adding given matches, goals, assists,
+    //          and setting the rating to the given rating
+    public void updatePlayer(Player player, int matches, int goals, int assists, double rating) {
+        player.addMatches(matches);
+        player.addGoals(goals);
+        player.addAssists(assists);
+        player.updateRating(rating);
+    }
+
     // EFFECTS: returns the list of players
     public List<Player> getPlayers() {
         return players;
