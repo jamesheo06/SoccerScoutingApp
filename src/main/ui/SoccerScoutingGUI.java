@@ -24,7 +24,12 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
 
     private JList<Player> playerList;
     private DefaultListModel<Player> listModel;
+    private JButton addButton;
     private JButton removeButton;
+    private JButton updateButton;
+    private JButton viewButton;
+    private JButton saveButton;
+    private JButton loadButton;
     
     private PlayerTracker tracker;
     private JsonWriter jsonWriter;
@@ -40,7 +45,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         jsonReader = new JsonReader(JSON_STORE);
 
         initList();
-        initButtonsAndButtonPanel();
+        initButtons();
+        initButtonPanel();
     }
 
     // EFFECTS: initializes list
@@ -56,16 +62,15 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         add(listScrollPanel, BorderLayout.CENTER);
     }
 
-    @SuppressWarnings("methodlength")
     // EFFECTS: initializes buttons and button panel
-    private void initButtonsAndButtonPanel() {
-        JButton addButton = new JButton("Add Player");
-        JButton updateButton = new JButton("Update Player Stats");
-        JButton viewButton = new JButton("View Player Stats");
-        JButton saveButton = new JButton("Save");
-        JButton loadButton = new JButton("Load");
-
+    private void initButtons() {
+        addButton = new JButton("Add Player");
         removeButton = new JButton("Remove Player");
+        updateButton = new JButton("Update Player Stats");
+        viewButton = new JButton("View Player Stats");
+        saveButton = new JButton("Save");
+        loadButton = new JButton("Load");
+
         removeButton.setEnabled(false);
 
         addButton.addActionListener(e -> addPlayerAction());
@@ -74,7 +79,9 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         viewButton.addActionListener(e -> viewPlayerAction());
         saveButton.addActionListener(e -> saveAction());
         loadButton.addActionListener(e -> loadAction());
- 
+    }
+
+    private void initButtonPanel() {
         // Create a panel that uses BoxLayout
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
@@ -96,7 +103,6 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
     // EFFECTS: adds soccerball.jpg to top left corner
     private void addTopLeftImage() {
         ImageIcon icon = new ImageIcon("./data/soccerball.jpg");
-        // Image scaled = icon.getImage().getScaledInstance(140, 90, Image.SCALE_SMOOTH);
         Image scaled = icon.getImage().getScaledInstance(100, 70, Image.SCALE_SMOOTH);
         icon = new ImageIcon(scaled);
 
@@ -108,8 +114,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         add(topPanel, BorderLayout.NORTH);
     }
 
-    @ExcludeFromJacocoGeneratedReport
-    // Renders player as "Name (position)"
+    // EFFECTS: Renders player as "Name (position)"
     private static class PlayerRenderer extends DefaultListCellRenderer {
         @Override
         //EFFECTS: returns a Component that displays the given list item
@@ -124,27 +129,19 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         }
     }
 
-    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: opens dialog to add a player to tracker and list
     private void addPlayerAction() {
         JTextField name = new JTextField();
         String[] positions = {"Forward", "Midfielder", "Defender", "Goalkeeper"};
         JComboBox<String> position = new JComboBox<>(positions);
-        // JTextField position = new JTextField();
         JSpinner matches = new JSpinner(new SpinnerNumberModel(1, 1, 100000, 1));
         JSpinner goals = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
         JSpinner assists = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
         JSpinner rating = new JSpinner(new SpinnerNumberModel(5.0, 0.0, 10.0, 1.0));
 
-        Object[] inputs = {
-            "Name:", name,
-            "Position:", position,
-            "Matches:", matches,
-            "Goals:", goals,
-            "Assists:", assists,
-            "Rating (0-10):", rating
-        };
+        Object[] inputs = {"Name:", name, "Position:", position, "Matches:", matches,
+            "Goals:", goals, "Assists:", assists, "Rating (0-10):", rating};
 
         // Popup
         int res = JOptionPane.showConfirmDialog(this, inputs, "Add Player", JOptionPane.OK_CANCEL_OPTION);
@@ -158,9 +155,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             return;
         }
 
-        Player player = new Player(name.getText(), (String) position.getSelectedItem(),
-                            (Integer) matches.getValue(), (Integer) goals.getValue(),
-                            (Integer) assists.getValue(), (Double) rating.getValue());
+        Player player = new Player(name.getText(), (String) position.getSelectedItem(), (Integer) matches.getValue(),
+                            (Integer) goals.getValue(), (Integer) assists.getValue(), (Double) rating.getValue());
         tracker.addPlayer(player);
         listModel.addElement(player);
         playerList.setSelectedValue(player, true);
@@ -182,7 +178,6 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         removeButton.setEnabled(false);
     }
 
-    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: opens dialog to update stats of the selected player
     private void updatePlayerAction() {
@@ -197,12 +192,7 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         JSpinner assists = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
         JSpinner rating = new JSpinner(new SpinnerNumberModel(5.0, 0.0, 10.0, 1.0));
 
-        Object[] inputs = {
-            "Matches:", matches,
-            "Goals:", goals,
-            "Assists:", assists,
-            "Rating (0-10):", rating
-        };
+        Object[] inputs = {"Matches:", matches, "Goals:", goals, "Assists:", assists, "Rating (0-10):", rating};
 
         // Popup
         int res = JOptionPane.showConfirmDialog(this, inputs, 
