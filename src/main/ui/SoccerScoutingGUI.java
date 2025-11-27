@@ -171,7 +171,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         }
 
         Player player = listModel.get(index);
-        tracker.getPlayers().remove(player);
+        // tracker.getPlayers().remove(player);
+        tracker.removePlayer(player);
         listModel.remove(index);
 
         playerList.clearSelection();
@@ -201,10 +202,8 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
             return;
         }
 
-        player.addMatches((Integer) matches.getValue());
-        player.addGoals((Integer) goals.getValue());
-        player.addAssists((Integer) assists.getValue());
-        player.updateRating((Double) rating.getValue());
+        tracker.updatePlayer(player, (Integer) matches.getValue(), (Integer) goals.getValue(), 
+                (Integer) assists.getValue(), (Double) rating.getValue());
         
         playerList.repaint();
     }

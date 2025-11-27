@@ -136,7 +136,6 @@ public class SoccerScoutingApp {
         }
     }
 
-    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: updates stats of the given player
     private void doUpdatePlayerStats() {
@@ -159,10 +158,7 @@ public class SoccerScoutingApp {
                 System.out.print("Update rating: ");
                 double rating = input.nextDouble();
 
-                updatedPlayer.addMatches(matches);
-                updatedPlayer.addGoals(goals);
-                updatedPlayer.addAssists(assists);
-                updatedPlayer.updateRating(rating);
+                tracker.updatePlayer(updatedPlayer, matches, goals, assists, rating);
                 System.out.println(updatedPlayer.getName() + " successfully updated!");
             }
         }
