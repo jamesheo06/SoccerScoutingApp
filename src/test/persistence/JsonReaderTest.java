@@ -16,7 +16,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationD
 
 @ExcludeFromJacocoGeneratedReport
-public class JsonReaderTest extends JsonTest{
+public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderNonExistentFile() {

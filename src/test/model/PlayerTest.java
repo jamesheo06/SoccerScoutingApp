@@ -74,6 +74,7 @@ public class PlayerTest {
 
     @Test
     void testToString() {
-        assertTrue(testPlayer.toString().contains("[name: Son, position: FWD, matches: 8, goals: 6, assists: 3, rating: 8.2]"));
+        assertTrue(testPlayer.toString().contains(
+                        "[name: Son, position: FWD, matches: 8, goals: 6, assists: 3, rating: 8.2]"));
     }
 }
