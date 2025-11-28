@@ -37,11 +37,11 @@ public class PlayerTracker implements Writable {
     // EFFECTS: updates the given player's statistics by adding given matches, goals, assists,
     //          and setting the rating to the given rating
     public void updatePlayer(Player player, int matches, int goals, int assists, double rating) {
-        EventLog.getInstance().logEvent(new Event("Updated player: " + player));
         player.addMatches(matches);
         player.addGoals(goals);
         player.addAssists(assists);
         player.updateRating(rating);
+        EventLog.getInstance().logEvent(new Event("Updated player: " + player));
     }
 
     // EFFECTS: returns the list of players
