@@ -35,3 +35,18 @@ I’m passionate about soccer and want to build a system that tracks players in 
 - You can locate my other visual component by pressing "View Player Stats", which displays an image of a soccer player based on the position of the player
 - You can save the state of my player tracker by pressing "Save" button
 - You can reload the state of my player tracker by pressing "Load" button
+
+## Phase 4: Task 2
+
+Thu Nov 27 16:56:02 PST 2025  
+Added player: Son  
+Thu Nov 27 16:56:17 PST 2025  
+Added player: Messi  
+Thu Nov 27 16:56:29 PST 2025  
+Added player: Allison  
+Thu Nov 27 16:56:45 PST 2025  
+Updated player: [name: Messi, position: Forward, matches: 2, goals: 4, assists: 3, rating: 10.0]  
+Thu Nov 27 16:56:55 PST 2025  
+Removed player: Allison  
+Thu Nov 27 16:57:29 PST 2025  
+Updated player: [name: Son, position: Forward, matches: 3, goals: 3, assists: 3, rating: 9.0]  
