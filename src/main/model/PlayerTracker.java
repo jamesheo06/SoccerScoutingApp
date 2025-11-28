@@ -21,12 +21,14 @@ public class PlayerTracker implements Writable {
     // MODIFIES: this
     // EFFECTS: adds the given player to the list of players
     public void addPlayer(Player player) {
+        EventLog.getInstance().logEvent(new Event("Added player: " + player.getName()));
         players.add(player);
     }
 
     // MODIFIES: this
     // EFFECTS: removes the given player from the list of players
     public void removePlayer(Player player) {
+        EventLog.getInstance().logEvent(new Event("Removed player: " + player.getName()));
         players.remove(player);
     }
 
@@ -35,6 +37,7 @@ public class PlayerTracker implements Writable {
     // EFFECTS: updates the given player's statistics by adding given matches, goals, assists,
     //          and setting the rating to the given rating
     public void updatePlayer(Player player, int matches, int goals, int assists, double rating) {
+        EventLog.getInstance().logEvent(new Event("Updated player: " + player));
         player.addMatches(matches);
         player.addGoals(goals);
         player.addAssists(assists);
