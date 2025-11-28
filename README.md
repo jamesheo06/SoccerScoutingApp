@@ -50,3 +50,11 @@ Thu Nov 27 16:56:55 PST 2025
 Removed player: Allison  
 Thu Nov 27 16:57:29 PST 2025  
 Updated player: [name: Son, position: Forward, matches: 3, goals: 3, assists: 3, rating: 9.0]  
+
+## Phase 4: Task 3
+
+### Refactoring
+
+If I had more time to work on the project, I would refactor the SoccerScoutingGUI class to improve the cohesion of the program. Currently, the GUI is responsible for multiple tasks like managing the PlayerTracker, saving and loading data, and handling display and user inputs. This violates the Single Responsibility Principle and makes the class harder to maintain.
+
+To improve the design, I would refactor each components in the GUI to a new class, so that each class is responsible for one task. The GUI would then only handle visual components and user inputs. This refactoring would improve readability and make future feature additions easier without increasing the complexity of the GUI class.
