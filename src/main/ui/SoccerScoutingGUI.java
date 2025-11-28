@@ -1,6 +1,8 @@
 package ui;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Map;
@@ -9,6 +11,7 @@ import javax.swing.*;
 import javax.swing.event.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.EventLog;
 import model.Player;
 import model.PlayerTracker;
 import persistence.JsonReader;
@@ -300,14 +303,30 @@ public class SoccerScoutingGUI extends JPanel implements ListSelectionListener {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
  
         //Create and set up the content pane.
-        JComponent newContentPane = new SoccerScoutingGUI();
-        newContentPane.setOpaque(true); //content panes must be opaque
-        frame.setContentPane(newContentPane);
+        SoccerScoutingGUI gui = new SoccerScoutingGUI();
+        gui.setOpaque(true); //content panes must be opaque
+        frame.setContentPane(gui);
  
         //Display the window.
         frame.pack();
+        frame.add(new SoccerScoutingGUI());
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                gui.printEventLog();
+                frame.dispose();
+                System.exit(0);
+            }
+        });
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+    }
+
+    // EFFECTS: prints out all the events that have been logged to console
+    public void printEventLog() {
+        for (model.Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
     }
 
     // EFFECTS: launches the GUI
